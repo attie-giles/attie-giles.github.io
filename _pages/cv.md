@@ -9,6 +9,6 @@ redirect_from:
 
 {% include base_path %}
 
-<iframe src="/files/CV.pdf" width="100%" height="1000px" style="border:none;"></iframe>
+<iframe src="/files/cv.pdf" width="100%" height="1000px" style="border:none;"></iframe>
 
-[Download PDF](/files/CV.pdf)
+[Download PDF](/files/cv.pdf)
