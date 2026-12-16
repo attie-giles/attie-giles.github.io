@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Attie Giles / PhD Student"
 title_separator          : "-"
 name                     : &name "Attie Giles"
-description              : &description "I am a 3rd year PhD student at the University of Wyoming Economics department. My research focuses on natural resources, energy, and game theory."   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "3rd year PhD student at the University of Wyoming Economics department"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://attie-giles.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -38,10 +38,10 @@ author:
   googlescholar    : "https://scholar.google.com/citations?user=89KcpgEAAAAJ&hl=en"
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : "https://orcid.org/yourorcidurl"
+  orcid            : "https://orcid.org/0009-0006-3227-4470"
   semantic         : # URL
-  ssrn             : # URL
-  pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
+  ssrn             :  "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=12913677"
+  pubmed           :  #URL
   researchgate     : # URL
   scopus           : # URL
   zotero           : # URL
