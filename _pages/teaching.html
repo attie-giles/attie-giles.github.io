@@ -7,6 +7,14 @@ author_profile: true
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% assign teaching_categories = "instructor:Instructor of Record|ta:Teaching Assistant" | split: "|" %}
+{% for entry in teaching_categories %}
+  {% assign parts = entry | split: ":" %}
+  {% assign posts = site.teaching | where: "category", parts[0] | sort: "date" | reverse %}
+  {% if posts.size > 0 %}
+    <h2>{{ parts[1] }}</h2><hr />
+    {% for post in posts %}
+      {% include archive-single.html %}
+    {% endfor %}
+  {% endif %}
 {% endfor %}
