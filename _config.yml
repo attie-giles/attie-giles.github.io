@@ -88,8 +88,11 @@ publication_category:
     title: 'Books'
   manuscripts:
     title: 'Journal Articles'
+  under_review:
     title: 'Manuscripts Under Review'
+  working_paper:
     title: 'Working Papers'
+  manscrupts_in_preperation:
     title: 'Manuscripts in Preperation'
   conferences:
     title: 'Conference Papers'
