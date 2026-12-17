@@ -10,6 +10,11 @@ var addressPoints = [
     -118.2427676
   ],
   [
+    "Bioeconomics of Spatial Exploitation in Continuous, Two-Dimensional Space<br />Department of Economics, University of Wyoming; Laramie, WY, USA",
+    41.3116442,
+    -105.5917876
+  ],
+  [
     "Talk 1 on Relevant Topic in Your Field<br />UC San Francisco, Department of Testing; San Francisco, CA, USA",
     37.7879363,
     -122.4075201
