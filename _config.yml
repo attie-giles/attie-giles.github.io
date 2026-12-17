@@ -9,7 +9,7 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Attie Giles / PhD Student"
+title                    : "Attie Giles"
 title_separator          : "-"
 name                     : &name "Attie Giles"
 description              : &description "3rd year PhD student at the University of Wyoming Economics department"   # Update this with a general description of your site, this is the default if not overridden by a page
