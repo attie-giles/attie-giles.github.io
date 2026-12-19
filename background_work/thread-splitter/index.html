@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog to thread splitter</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e2e0; --accent:#2f6fed; --warn:#c0392b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --card:#1f1f22; --ink:#ececee; --muted:#9a9aa0; --line:#333338; --accent:#6c9bff; --warn:#ff7a6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: var(--muted); }
+  label { display:block; font-weight:600; margin: 14px 0 6px; }
+  textarea, input[type=url] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; }
+  textarea { min-height: 220px; resize: vertical; }
+  .opts { display:flex; flex-wrap:wrap; gap:16px; margin-top:12px; color:var(--muted); font-size:.95rem; }
+  .opts label { display:inline-flex; align-items:center; gap:6px; font-weight:400; margin:0; }
+  .opts input[type=text] { padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); font:inherit; width: 220px; }
+  .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; display:flex; justify-content:space-between; align-items:baseline; }
+  h2 span { font-weight:400; color:var(--muted); font-size:.9rem; }
+  .post { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .post pre { margin:0 0 8px; white-space:pre-wrap; word-wrap:break-word; font:inherit; }
+  .meta { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; color:var(--muted); }
+  .meta .over { color: var(--warn); font-weight:600; }
+  button { font:inherit; font-size:.85rem; padding:5px 12px; border-radius:6px; border:1px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; }
+  button.done { background:var(--accent); color:#fff; }
+  .empty { color:var(--muted); font-style:italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blog to thread splitter</h1>
+  <p class="sub">Paste a blog post and its link. It splits the text into numbered posts sized for X (280 characters) and Bluesky (300), with the link at the end. Everything runs in your browser; nothing is saved or sent anywhere.</p>
+
+  <label for="text">Blog text</label>
+  <textarea id="text" placeholder="Paste the blog post here..."></textarea>
+
+  <label for="url">Blog link</label>
+  <input id="url" type="url" placeholder="https://...">
+
+  <div class="opts">
+    <label><input type="checkbox" id="number" checked> Number the posts (1/5)</label>
+    <label>Link intro: <input type="text" id="intro" value="Read the full post:"></label>
+  </div>
+
+  <div class="cols">
+    <section><h2>X <span id="xcount"></span></h2><div id="x"></div></section>
+    <section><h2>Bluesky <span id="bcount"></span></h2><div id="b"></div></section>
+  </div>
+</main>
+<script src="splitter.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  function render(target, countEl, posts, platform) {
+    target.innerHTML = '';
+    if (!posts.length) { target.innerHTML = '<p class="empty">Posts will appear here.</p>'; countEl.textContent = ''; return; }
+    countEl.textContent = posts.length + (posts.length === 1 ? ' post' : ' posts');
+    posts.forEach(p => {
+      const len = Splitter.measure(p, platform);
+      const div = document.createElement('div'); div.className = 'post';
+      const pre = document.createElement('pre'); pre.textContent = p;
+      const meta = document.createElement('div'); meta.className = 'meta';
+      const c = document.createElement('span'); c.textContent = len + ' / ' + platform.limit;
+      if (len > platform.limit) c.className = 'over';
+      const btn = document.createElement('button'); btn.textContent = 'Copy';
+      btn.onclick = async () => {
+        try { await navigator.clipboard.writeText(p); }
+        catch { const t = document.createElement('textarea'); t.value = p; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+        btn.textContent = 'Copied'; btn.classList.add('done');
+      };
+      meta.append(c, btn); div.append(pre, meta); target.appendChild(div);
+    });
+  }
+  function update() {
+    const opts = { url: $('url').value.trim(), number: $('number').checked, intro: $('intro').value.trim() };
+    const text = $('text').value;
+    render($('x'), $('xcount'), Splitter.split(text, Splitter.X, opts), Splitter.X);
+    render($('b'), $('bcount'), Splitter.split(text, Splitter.BLUESKY, opts), Splitter.BLUESKY);
+  }
+  ['text', 'url', 'number', 'intro'].forEach(id => $(id).addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>
