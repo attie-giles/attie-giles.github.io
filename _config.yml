@@ -23,7 +23,7 @@ repository               : "academicpages/attie-giles.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "profile_pic.png"
   name             : "Attie Giles"
   pronouns         : "he/him"  
   bio              : "My name is Attie Giles I am a 3rd Year PhD Student in the Economics department at the University of Wyoming. My main research interests are natural resource economics, energy economics, and game theory."
